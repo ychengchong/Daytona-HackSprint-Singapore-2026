@@ -1,5 +1,9 @@
+.env
 .venv/
+venv/
 __pycache__/
+*.pyc
+.DS_Store
 *.py[cod]
 .env*
 !.env.example
@@ -12,3 +16,15 @@ blocked.png
 guest.png
 silent.png
 report.json
+alook-review.md
+runs/
+TrialRun-demo.html
+TrialRun-TEAM.html
+
+exports/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json

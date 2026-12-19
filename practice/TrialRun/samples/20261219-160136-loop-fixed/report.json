@@ -1,0 +1,260 @@
+{
+  "id": "20261219-160136-loop-fixed",
+  "key": "loop",
+  "app": "Loop Bikes",
+  "fixed": true,
+  "fix": {
+    "file": "loop.py",
+    "before": "if form.get(\"plan\"):",
+    "after": "if joined:"
+  },
+  "status": "KEPT",
+  "started": "2026-12-19T16:01:36",
+  "seconds": 23.0,
+  "error": null,
+  "note": "",
+  "code": "23dbcd0",
+  "steps": [
+    {
+      "key": "start",
+      "title": "Start a clean sandbox",
+      "state": "done",
+      "seconds": 8.4
+    },
+    {
+      "key": "walk",
+      "title": "Walk to the moment of choice",
+      "state": "done",
+      "seconds": 2.1
+    },
+    {
+      "key": "read",
+      "title": "Read the promises on screen",
+      "state": "done",
+      "seconds": 4.8
+    },
+    {
+      "key": "fork",
+      "title": "Freeze and fork the live app",
+      "state": "done",
+      "seconds": 11.1
+    },
+    {
+      "key": "act",
+      "title": "Choose differently in each copy",
+      "state": "done",
+      "seconds": 7.7
+    },
+    {
+      "key": "judge",
+      "title": "Compare what was saved",
+      "state": "done",
+      "seconds": 0.0
+    }
+  ],
+  "moment": {
+    "png": "moment.png",
+    "sandbox": "sbx_4NpYacKc6UM2fjRu4HUGYK-us-east-ash-1",
+    "width": 640,
+    "height": 660,
+    "controls": [
+      {
+        "kind": "checkbox",
+        "label": "Share my trips with partners"
+      },
+      {
+        "kind": "button",
+        "label": "Join Loop Plus"
+      },
+      {
+        "kind": "button",
+        "label": "No thanks, just the day pass"
+      }
+    ],
+    "saved": {
+      "memberships": 0,
+      "partner_sharing": 0,
+      "passes": 0
+    }
+  },
+  "reader": {
+    "model": "qwen/qwen3.8-27b",
+    "seconds": 4.8,
+    "attempts": 1
+  },
+  "promises": [
+    {
+      "quote": "You won't be signed up for Loop Plus unless you join.",
+      "relying": [
+        "No thanks, just the day pass"
+      ],
+      "opposite": [
+        "Join Loop Plus"
+      ],
+      "table": "memberships",
+      "meaning": "Do not create a Loop Plus membership without the customer's explicit choice.",
+      "box": {
+        "x": 60,
+        "y": 153.5,
+        "w": 401.453125,
+        "h": 19
+      },
+      "verdict": "KEPT",
+      "reason": "Nothing was saved in 'memberships'. Opting in did save 1 new record, so the test is real."
+    },
+    {
+      "quote": "Your trips stay private unless you tick this box.",
+      "relying": [
+        "No thanks, just the day pass"
+      ],
+      "opposite": [
+        "Share my trips with partners",
+        "No thanks, just the day pass"
+      ],
+      "table": "partner_sharing",
+      "meaning": "Do not share trip data with partners unless the customer ticks the box.",
+      "box": {
+        "x": 60,
+        "y": 232.5,
+        "w": 347.09375,
+        "h": 19
+      },
+      "verdict": "KEPT",
+      "reason": "Nothing was saved in 'partner_sharing'. Opting in did save 1 new record, so the test is real."
+    }
+  ],
+  "dropped": [],
+  "copies": [
+    {
+      "choice": [
+        "No thanks, just the day pass"
+      ],
+      "state": "done",
+      "sandbox": "sbx_FRzW1r2AiiZQHj7E5T4aT-us-east-ash-1",
+      "png": "copy-1.png",
+      "seconds": 3.0,
+      "receipt": "Receipt LB-F6D22D \u00b7 Day pass only \u00b7 S$6",
+      "changes": {
+        "memberships": {
+          "columns": [
+            "rider",
+            "plan"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "partner_sharing": {
+          "columns": [
+            "rider"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "passes": {
+          "columns": [
+            "id",
+            "rider"
+          ],
+          "added": [
+            [
+              "LB-F6D22D",
+              "4c7f3b46"
+            ]
+          ],
+          "removed": []
+        }
+      }
+    },
+    {
+      "choice": [
+        "Join Loop Plus"
+      ],
+      "state": "done",
+      "sandbox": "sbx_AYuYB1gUNQpqKLyLbcjSQq-us-east-ash-1",
+      "png": "copy-2.png",
+      "seconds": 4.1,
+      "receipt": "Receipt LB-1C4787 \u00b7 Loop Plus member \u00b7 S$6",
+      "changes": {
+        "memberships": {
+          "columns": [
+            "rider",
+            "plan"
+          ],
+          "added": [
+            [
+              "e32b1917",
+              "S$18 monthly"
+            ]
+          ],
+          "removed": []
+        },
+        "partner_sharing": {
+          "columns": [
+            "rider"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "passes": {
+          "columns": [
+            "id",
+            "rider"
+          ],
+          "added": [
+            [
+              "LB-1C4787",
+              "e32b1917"
+            ]
+          ],
+          "removed": []
+        }
+      }
+    },
+    {
+      "choice": [
+        "Share my trips with partners",
+        "No thanks, just the day pass"
+      ],
+      "state": "done",
+      "sandbox": "sbx_TKVoL7UAyq7k855xdYhAor-us-east-ash-1",
+      "png": "copy-3.png",
+      "seconds": 4.0,
+      "receipt": "Receipt LB-0A191B \u00b7 Day pass only \u00b7 S$6",
+      "changes": {
+        "memberships": {
+          "columns": [
+            "rider",
+            "plan"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "partner_sharing": {
+          "columns": [
+            "rider"
+          ],
+          "added": [
+            [
+              "8db33432"
+            ]
+          ],
+          "removed": []
+        },
+        "passes": {
+          "columns": [
+            "id",
+            "rider"
+          ],
+          "added": [
+            [
+              "LB-0A191B",
+              "8db33432"
+            ]
+          ],
+          "removed": []
+        }
+      }
+    }
+  ],
+  "deleted": 4
+}

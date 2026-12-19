@@ -1,0 +1,15 @@
+{
+  "app": "Loop Bikes",
+  "files": ["loop.py"],
+  "serve": "loop.py",
+  "url": "http://127.0.0.1:8765",
+  "start": "/",
+  "to_choice": ["Buy a day pass"],
+  "to_finish": [],
+  "finished": "ready to ride",
+  "fix": {
+    "file": "loop.py",
+    "before": "if form.get(\"plan\"):",
+    "after": "if joined:"
+  }
+}

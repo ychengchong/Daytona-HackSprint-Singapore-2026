@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+!.env.example
+*.sqlite*
+*.db*
+*.log
+daytona-results/
+latest.png
+blocked.png
+guest.png
+silent.png
+report.json
+runs/
+
+# Recorded runs are kept on purpose: the report page can replay them without Wi-Fi.
+!samples/**/report.json

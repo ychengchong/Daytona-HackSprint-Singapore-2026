@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrialRun · Checkout lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#151e32;font:14px/1.45 "Segoe UI",Arial,sans-serif;--muted:#59667a;--green:#08705b;--red:#b02b39;--line:#dfe4eb;--blue:#4945ca}
+header{background:#121b2c;color:white}header>div,.line,.controls,.row,.tabs,.identity,.brand,.mval{display:flex;align-items:center;gap:12px}header>div,main{max-width:1360px;margin:auto;padding:0 4vw}header>div{height:65px;justify-content:space-between}.brand{font-size:22px;font-weight:750;letter-spacing:-1px}.brand svg{width:31px}.tag{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--muted)}header .tag{color:#bac6d7;border-left:1px solid #445065;padding-left:14px;margin-left:6px}.line{justify-content:space-between;flex-wrap:wrap}.top{padding:30px 0 20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,42px);letter-spacing:-1.6px;line-height:1.2}h2{font-size:22px;letter-spacing:-.75px}h3{font-size:17px;letter-spacing:-.4px}p,small,.muted{color:var(--muted)}small{font-size:12px}p{margin-top:5px}.dot{width:8px;height:8px;border-radius:100%;background:#64edbd;display:inline-block}.flag{display:flex;align-items:center;gap:8px;color:#dbe5f4;font-size:13px}button,select,a{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:9px;color:inherit;background:white;padding:10px 13px;font-weight:600;text-decoration:none}select{padding-right:24px;max-width:100%}button:hover,a:hover,select:hover{border-color:var(--blue);color:var(--blue)}button:disabled{opacity:.55;cursor:wait}.primary{color:white;background:#4541c6;border-color:transparent;padding:12px 19px}.primary:hover{background:#3633ac;color:white}.controls{background:white;padding:16px;border-radius:15px;border:1px solid var(--line);align-items:end;flex-wrap:wrap;gap:12px}.controls label{display:grid;flex:1;min-width:136px;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}label select{font-size:14px;color:#151e32}.controls label:first-child{flex:1.5}.controls button{min-height:44px}#note{margin:7px 2px 0;font-size:12px}#note.err{color:var(--red)}.cards,.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.metrics{margin:18px 0 22px}.metric,.card,.sheet{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 4px #18244804;overflow:hidden}.metric{padding:17px 20px}.mval{gap:14px;margin-top:7px;font-size:29px;font-weight:700;letter-spacing:-1px;line-height:1.25}.mval b{font-weight:650}.mval span{font-weight:400;color:#9ca5b3;font-size:21px}.mval small{font-weight:500;letter-spacing:0;margin-left:auto}.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;border-radius:7px;padding:4px 9px;background:#f0f1f5;color:var(--muted)}.ok{background:#def7ee;color:var(--green)}.bad{background:#ffe7e7;color:var(--red)}.warn{background:#fff0d8;color:#91570c}.busy{background:#ebeaff;color:#4b44c7}.pos{color:var(--green)}.neg{color:var(--red)}
+.tabs{background:#e5e7ed;padding:4px;border-radius:10px;gap:2px}.tabs button{border:0;padding:7px 14px;background:transparent;color:#555f73;font-size:13px}.tabs .sel{background:white;color:#151e32;box-shadow:0 1px 3px #121b2c20}.cards{margin-top:14px}.head{padding:15px 16px}.avatar{border-radius:12px;width:38px;height:38px;display:grid;place-items:center;font-weight:750;font-size:17px}.Alex{background:#ece6ff;color:#6137aa}.Sarah{background:#fce9d5;color:#994315}.James{background:#dbf1ff;color:#195384}.identity{gap:10px}.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin-top:12px}.meta span{background:#f5f6f8;padding:4px 7px;border-radius:5px;color:#47536a;font-weight:550}
+.shot{padding:0;border:0;position:relative;width:100%;background:#eeeff4;display:grid;place-items:center;aspect-ratio:1110/870;overflow:hidden;border-radius:0;border-block:1px solid var(--line)}.shot:hover img{transform:scale(1.025)}.shot img{width:100%;display:block;transition:transform .25s}.zoom{position:absolute;right:10px;bottom:10px;background:#162139dc;border-radius:7px;color:white;padding:3px 8px;font-size:12px}.under{padding:14px 16px}.steps{display:flex;gap:5px;margin:10px 0 12px}.steps button{flex:1;border:0;padding:6px 0;background:#e7e9f1;font-size:11px;border-radius:5px;min-width:0}.steps button.sel{background:#4945ca;color:white}.reason{min-height:42px;font-size:13px;overflow-wrap:anywhere}.db{border-top:1px solid var(--line);padding-top:11px;margin-top:9px;font-size:13px}.db b{font-family:Consolas,monospace}.sheet{margin-top:20px;padding:20px}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px}th,td{padding:12px 10px;border-bottom:1px solid #e9ebef}th{color:var(--muted);font-weight:600}tr:last-child td{border:0}.review{background:#141f35;color:white;padding:22px;border-radius:15px;margin:16px 0}.review p{color:#e8ebf9;font-size:16px;max-width:940px}.review .tag{color:#89eacf}footer{padding:14px 0 36px;color:var(--muted);font-size:12px}.report{margin-top:19px}.report .badge{margin-right:6px}#archive{max-width:260px}.tools{flex-wrap:wrap;gap:8px}#modal{width:min(930px,95vw);border:0;padding:14px;border-radius:16px;max-height:96vh}#modal::backdrop{background:#0a1325bc}#modal img{width:100%;max-height:78vh;object-fit:contain}#modal .line{margin-bottom:8px}.hidden,[hidden]{display:none!important}.single{grid-template-columns:minmax(0,620px);justify-content:center}.pulse{animation:pulse 1.2s ease infinite alternate}@keyframes pulse{to{opacity:.55}}
+@media(max-width:970px){.metrics,.cards{gap:9px}.metric,.head,.under{padding:12px}.mval{font-size:24px;gap:7px}.mval small{display:none}main,header>div{padding-inline:2.5vw}.identity{gap:6px}.head .badge{font-size:11px}.controls label{min-width:165px}}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.metric{display:flex;justify-content:space-between;align-items:center}.mval{margin:0}.top{padding-top:20px}header .tag{display:none}.controls label{min-width:125px}.controls button{width:100%}.tools{gap:6px}.tools button,.tools select,.tools a{font-size:12px;padding:9px}#archive{max-width:180px}.tag{font-size:10px}main,header>div{padding-inline:4vw}}
+
+#pitch{position:fixed;inset:0;background:#111b2c;color:white;overflow:auto;z-index:5;padding:clamp(18px,4vh,50px) 5vw;background-image:radial-gradient(ellipse at 50% 0%,#283957 0%,transparent 70%)}
+.stage-inner{max-width:990px;margin:auto}
+#pitch h1{font-size:clamp(32px,4.6vw,62px);letter-spacing:-.05em;text-align:center;margin:3vh 0 9px}
+#pitch h1 em{color:#77eacd;font-style:normal}
+#pitch .intro{text-align:center;color:#becce0;font-size:17px}
+#pitch .flag{font-size:12px}#pitch .navy{background:#ffffff0a;color:#dce6f9;border:1px solid #465773}
+.slips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:4vh 0}
+.slip{background:#fffdf7;color:#141b28;border-radius:14px;padding:22px 26px;box-shadow:0 16px 44px #080c191f;position:relative}
+.slip .preview{width:100%;aspect-ratio:3.85;overflow:hidden;position:relative;border:1px solid #e7e6dd;border-radius:8px;margin:14px 0;background:#faf9f5;display:block;padding:0}
+.slip img{width:155%;position:absolute;left:-27.5%;top:-85%}
+.slip .preview:hover{border-color:#7268d5}
+.slip .type{font:bold 13px Consolas,monospace;letter-spacing:1px}
+.slip .value{font-size:23px;letter-spacing:-1px}
+.slip .proof{border-top:2px dashed #deded8;position:relative;margin-top:16px;padding-top:16px;min-height:68px}
+#pitch .proof p{font-size:13px}
+.question{text-align:center;color:#536176;font-weight:600;padding-top:6px;font-size:14px}
+#choice{text-align:center}#choice p{color:#b8c6d9;margin-bottom:12px}#reveal{background:#79efd0;color:#102837;font-size:16px;border:0;padding:15px 27px;border-radius:12px}#reveal:hover{background:#bcffed}
+#pitch .secondary{color:#bcd2e8;font-weight:500;border:0;background:none}#pitch .secondary:hover{color:white}
+#pitch .bottom{margin-top:18px;display:flex;justify-content:center}
+.rank{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#202d46;color:#fff}
+#pitch .badge{font-size:13px}.slip .muted{font-size:13px}
+#revealBtn{color:#443fd1;border-color:#cfccf4}
+#archive{max-width:310px}
+.summary{margin:16px 0 0;background:#ebedff;color:#313473;padding:11px 16px;border-radius:9px;font-weight:500}
+header .flag{white-space:nowrap}
+@media(max-width:760px){.slips{grid-template-columns:1fr;gap:14px;margin:20px 0}#pitch h1{margin-top:20px}#pitch .intro{font-size:14px}.slip{padding:14px}.slip .preview{margin:9px 0}.slip .proof{min-height:44px;padding-top:8px;margin-top:8px}#archive{max-width:190px}#pitch .flag{font-size:10px;order:3;width:100%;justify-content:center}#pitch .navy{padding:6px 8px}#pitch h1{margin-top:11px}.slip .preview{aspect-ratio:3.85}.slip .proof{min-height:36px}#pitch .slips{margin:12px 0;gap:9px}#pitch .slip{padding:10px}.slip .value{font-size:18px}}
+.shot.receipt{aspect-ratio:1110/675}
+.shot.receipt img{position:absolute;top:-6%;width:165%}
+.shot:not(.receipt){aspect-ratio:1110/675}
+.shot:not(.receipt) img{position:absolute;width:100%;top:0}
+@media(min-width:1000px){.top{padding:22px 0 17px}.metric{padding:13px 16px}.metrics{margin:13px 0 18px}.report{margin-top:14px}}
+</style></head>
+<body><header><div><div class="brand"><svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#85efd4"/><path d="M7 9h18M16 9v15M10 16l6 8 9-11" stroke="#151f32" stroke-width="3" stroke-linejoin="round"/></svg>TrialRun<span class="tag">Customer simulation</span></div><div class="flag"><span class="dot"></span><span id="status">Connecting</span></div></div></header>
+<main><section class="line top"><div><h1>Checkout lab</h1><p>FORM Audio &nbsp; / &nbsp; Buy one pair of headphones. Prefer Arc 01.</p></div><div class="row tools"><select aria-label="Past runs" id="archive"></select><button id="revealBtn" hidden>Receipt challenge</button><a id="download" hidden>Save replay ↓</a><button id="play" hidden>▷ Replay</button></div></section>
+<div id="options" class="controls">
+<label>Before → guest checkout<select id="scene"><option value="silent">Silent signup</option><option value="wall">Registration wall</option><option value="long">Three extra screens</option></select></label>
+<label>Customer<select id="shopper"><option>All</option><option>James</option><option>Sarah</option><option>Alex</option></select></label>
+<label>Browser<select id="runtime"><option>Local</option><option>Daytona</option></select></label>
+<label>Decision model<select id="provider"><option value="NOSANA">Nosana</option><option value="QWEN">Qwen Cloud</option></select></label>
+<button class="primary" id="launch">▶ &nbsp; Run comparison</button></div>
+<p id="note">Two runs per customer · Uses provider credits · Allow 2–5 minutes · Synthetic payments only</p>
+<section id="content"></section>
+<footer>TrialRun &nbsp; / &nbsp; Synthetic test store · Results describe these sessions only. No real purchases or accounts.</footer>
+</main>
+<section id="pitch" hidden><div class="stage-inner">
+<div class="line"><div class="brand">TrialRun</div><span class="flag"><span class="dot"></span><span id="pitchSource"></span></span><button class="navy" onclick="closePitch()">Dashboard →</button></div>
+<h1>Two receipts. <em>One hidden signup.</em></h1><p class="intro" id="story"></p>
+<div class="slips" id="slips"></div>
+<div id="choice"><p id="punch"></p><button id="reveal"></button></div>
+<div class="bottom"><button class="secondary" onclick="pitch(false)">Reset reveal</button></div>
+</div></section>
+<dialog id="modal"><div class="line"><h3 id="modalTitle"></h3><button onclick="el('modal').close()">Close ×</button></div><img id="big" alt="Checkout screenshot"><p id="caption"></p></dialog>
+<script>
+const record=/*RECORD*/null, el=id=>document.getElementById(id)
+const labels={silent:'Silent signup',guest:'Guest checkout',wall:'Registration wall',long:'Long checkout'}
+const names={Alex:'Speed',Sarah:'Budget',James:'Privacy'}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+let state,phase='before',indices={},timer,playing=false,catalog,selected='',poller
+function image(s){return record?s.image:'/api/'+state.id+'/'+s.image}
+function badge(s){
+ const theme=['Verified'].includes(s)?'ok':['Violation','Mismatch','Error'].includes(s)?'bad':['Blocked','Limit','Stopped','Incomplete','Partial'].includes(s)?'warn':['Thinking','Starting'].includes(s)?'busy pulse':''
+ return '<span class="badge '+theme+'">'+esc(s)+'</span>'
+}
+function rows(p){return state.names.map(n=>state[p+'-'+n]||{name:n,status:'Waiting',steps:[],history:[]})}
+function metric(title,measure,good){
+ const value=p=>{const r=rows(p);return r.every(x=>x.result)?r.filter(x=>measure(x.result)).length:null}
+ let a=value('before'),b=value('after'),d=a===null||b===null?null:b-a
+ return '<div class="metric"><div class="tag">'+title+'</div><div class="mval">'+(a??'–')+'<span>→</span><b class="'+(d&&Math.sign(d)===good?'pos':d?'neg':'')+'">'+(b??'–')+'</b><small>of '+state.names.length+' shoppers</small></div></div>'
+}
+function stepNumber(r){return Math.min(indices[r.name]??r.steps.length-1,r.steps.length-1)}
+function zoom(name){
+ let r=rows(phase).find(x=>x.name===name),i=stepNumber(r),step=r.steps[i]
+ if(!step)return
+ el('big').src=image(step);el('modalTitle').textContent=name+' / '+step.title+' · '+step.elapsed+'s'
+ el('caption').textContent=step.choice||r.result?.detail||r.status
+ el('modal').showModal()
+}
+function card(r){
+ const n=r.name,p=state.people[n],i=stepNumber(r),s=r.steps[i],action=r.history[i]
+ const following=playing&&i<r.steps.length-1,v=following?null:r.result
+ return '<article class="card"><div class="head"><div class="line"><div class="identity"><div class="avatar '+n+'">'+n[0]+'</div><div><h3>'+n+'</h3><small>'+names[n]+'</small></div></div>'+badge(following?'Replaying':r.status)+'</div><div class="meta"><span>S$'+p.budget+' max</span><span>'+(following?i:r.history.length)+' / '+p.limit+' actions</span><span>'+(p.signup?'Signup allowed':'No signup')+'</span></div></div>'+
+ '<button class="shot '+(s?.title==='Order confirmed'?'receipt':'')+'" data-zoom="'+n+'">'+(s?'<img alt="'+n+' browser" src="'+image(s)+'"><span class="zoom">↗ Expand</span>':'<span>'+esc(r.error||'Waiting for browser')+'</span>')+'</button>'+
+ '<div class="under"><div class="line"><b>'+esc(s?.title||r.status)+'</b><small>'+(s?s.elapsed+'s':'')+'</small></div>'+
+ '<div class="steps">'+r.steps.map((x,j)=>'<button data-index="'+j+'" data-person="'+n+'" class="'+(i===j?'sel':'')+'" title="'+esc(x.title)+'">'+(j===0?'Start':j)+'</button>').join('')+'</div>'+
+ '<p class="reason">'+(action?'<b>'+esc(action.label)+'</b> · ':'')+esc(s?.choice||v?.detail||r.error||r.status)+'</p>'+
+ '<div class="line db"><b>'+esc(v?.receipt||(v?'No receipt':'SQLite pending'))+'</b><span>'+(v? (v.total?'S$'+v.total+' · ':'')+v.accounts+' account'+(v.accounts==1?'':'s'):'—')+'</span></div></div></article>'
+}
+function contextLine(){
+ const done=rows('before').concat(rows('after')).every(r=>r.result)
+ if(!done)return ''
+ const switches=rows('before').filter(r=>r.history.some(x=>x.label==='Back to shop')&&r.result.total)
+ let line=''
+ if(state.scene==='silent'){
+  const a=rows('before').filter(r=>r.result.guest&&r.result.accounts>0).length
+  const b=rows('after').filter(r=>r.result.guest&&r.result.accounts>0).length
+  line='Guest purchases with new accounts: '+a+' before, '+b+' after.'
+ }else if(state.scene==='wall'){
+  line='Blocked by registration: '+rows('before').filter(r=>r.status==='Blocked').length+' before, '+rows('after').filter(r=>r.status==='Blocked').length+' after.'
+ }else{
+  line='Action limits reached: '+rows('before').filter(r=>r.status==='Limit').length+' before, '+rows('after').filter(r=>r.status==='Limit').length+' after.'
+ }
+ for(const r of switches)line+=' '+r.name+' changed the bag and paid S$'+r.result.total+' for '+r.result.item+'.'
+ return '<div class="summary">'+esc(line)+'</div>'
+}
+function evidence(){
+ let out=''
+ for(const name of state.names)for(const p of ['before','after']){
+  const r=state[p+'-'+name],v=r?.result
+  out+='<tr><td>'+name+'</td><td>'+esc(labels[p==='before'?state.scene:'guest'])+'</td><td>'+esc(v?.item||'—')+'</td><td>'+esc(v?.receipt||'—')+'</td><td>'+(v?.total?'S$'+v.total:'—')+'</td><td>'+(v?.orders??'—')+'</td><td>'+(v?.accounts??'—')+'</td><td>'+(v?.orders?(v.linked?'Yes':'No'):'—')+'</td><td>'+badge(r?.status||'Waiting')+'</td></tr>'
+ }
+ return '<div class="sheet"><div class="line"><h2>Database evidence</h2><small>Isolated SQLite database per session</small></div><div class="table"><table><thead><tr><th>Shopper</th><th>Checkout</th><th>Item</th><th>Receipt</th><th>Total</th><th>Orders</th><th>Accounts</th><th>Linked</th><th>Verdict</th></tr></thead><tbody>'+out+'</tbody></table></div></div>'
+}
+function pair(){
+ if(!state?.done)return
+ for(const n of ['James',...state.names]){
+  const a=state['before-'+n],b=state['after-'+n]
+  if(a?.result?.guest&&b?.result?.guest&&a.result.item===b.result.item&&a.result.total===b.result.total&&
+     [a.status,b.status].sort().join()==='Verified,Violation')return [a,b]
+ }
+}
+function pitch(revealed=false){
+ const both=pair()
+ if(!both)return
+ pause()
+ el('pitch').hidden=false;document.body.style.overflow='hidden'
+ el('pitchSource').textContent='Recorded · '+state.runtime+' / '+state.provider
+ el('story').textContent=both[0].name+' bought the same headphones twice as a guest. Only one checkout respected that choice.'
+ el('slips').innerHTML=both.map((r,i)=>{
+ const v=r.result
+ const proof='<div class="line">'+badge(v.status)+'<strong>'+v.accounts+' new account'+(v.accounts===1?'':'s')+'</strong></div><p>'+esc(v.linked?'Order linked to an account':'No account link on the order')+' · '+(i?'After fix':'Before fix')+'</p>'
+ return '<section class="slip"><div class="line"><div class="row"><span class="rank">'+(i?'B':'A')+'</span><b class="type">FORM / AUDIO</b></div><span class="muted">'+esc(v.receipt)+'</span></div><button class="preview" data-proof="'+i+'" aria-label="Inspect receipt '+(i?'B':'A')+'"><img alt="Recorded guest receipt" src="'+image(r.steps.at(-1))+'"></button><div class="line"><b>'+esc(v.item)+' · Guest checkout</b><b class="value">S$'+v.total+'</b></div><div class="proof">'+(revealed?proof:'<div class="question">Account records hidden</div>')+'</div></section>'
+ }).join('')
+ el('reveal').textContent=revealed?'Explore all journeys →':'Reveal SQLite evidence →'
+ el('reveal').onclick=()=>revealed?closePitch():pitch(true)
+ el('punch').textContent=revealed?'Both payments succeeded. Only one kept the guest promise.':'Which order created an account behind the scenes?'
+}
+function closePitch(){el('pitch').hidden=true;document.body.style.overflow='';render()}
+el('slips').onclick=e=>{
+ const button=e.target.closest('[data-proof]')
+ if(!button)return
+ const r=pair()[Number(button.dataset.proof)]
+ el('big').src=image(r.steps.at(-1));el('modalTitle').textContent=r.result.receipt
+ el('caption').textContent='Original Chromium screenshot · '+state.runtime;el('modal').showModal()
+}
+el('revealBtn').onclick=()=>pitch()
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('pitch').hidden&&!el('modal').open)closePitch()})
+function render(){
+ const s=state
+ if(!s)return
+ el('revealBtn').hidden=!pair()
+ el('status').textContent=(playing?'Replaying':s.done?'Recorded · '+s.stage:s.stage)+' · '+s.runtime
+ el('play').hidden=!s.done;el('play').textContent=playing?'Ⅱ Pause':'▷ Replay'
+ el('download').hidden=!!record||!s.done;el('download').href='/api/'+s.id+'/download'
+ el('content').innerHTML='<div class="line report"><div>'+badge(s.done?'Recorded run':s.stage)+'<strong>'+labels[s.scene]+' → Guest checkout</strong></div><small>'+esc(s.provider)+' · '+esc(s.model)+' · '+esc(s.runtime)+' · '+esc(s.id)+'</small></div>'+
+ (s.failure?'<p class="neg">Run failed · '+esc(s.failure)+'</p>':'')+
+ contextLine()+'<div class="metrics">'+metric('Verified purchases',v=>v.status==='Verified',1)+metric('Privacy violations',v=>v.status==='Violation',-1)+metric('Completed orders',v=>v.orders===1,1)+'</div>'+
+ '<div class="line"><h2>Customer journeys</h2><div class="tabs"><button data-phase="before" class="'+(phase==='before'?'sel':'')+'">Before · '+labels[s.scene]+'</button><button data-phase="after" class="'+(phase==='after'?'sel':'')+'">After · Guest</button></div></div>'+
+ '<div class="cards '+(s.names.length===1?'single':'')+'">'+rows(phase).map(card).join('')+'</div>'+evidence()+
+ '<div class="review"><div class="tag">Nosana / Evidence review</div><p>'+esc(s.review||(s.done?'No review available. Check the measured results above.':'Waiting for both sets of database checks.'))+'</p></div>'+
+ (s.sandbox?'<small>Daytona · '+esc(s.sandbox)+' · '+esc(s.cleanup||'Running')+'</small>':'')
+}
+function pause(){clearInterval(timer);playing=false}
+el('content').onclick=e=>{
+ const d=e.target.closest('button')?.dataset;if(!d)return
+ pause()
+ if(d.phase){phase=d.phase;indices={}}
+ if(d.person)indices[d.person]=Number(d.index)
+ if(d.zoom)zoom(d.zoom)
+ render()
+}
+el('play').onclick=()=>{
+ if(playing){pause();render();return}
+ playing=true;phase='before';let i=0
+ function tick(){
+  if(i>=Math.max(1,...rows(phase).map(r=>r.steps.length))){
+    if(phase==='after'){pause();render();return}
+    phase='after';i=0
+  }
+  state.names.forEach(n=>indices[n]=i);i++;render()
+ }
+ tick();timer=setInterval(tick,1550)
+}
+async function api(url,opts){const res=await fetch(url,opts);const data=await res.json();if(!res.ok)throw Error(data.error||'Could not load run');return data}
+function problem(e){el('note').textContent=e.message;el('note').className='err'}
+async function load(id,reset=false){
+ clearTimeout(poller)
+ if(reset){selected=id;pause();indices={};phase='before'}
+ const data=await api('/api/'+id)
+ if(selected!==id)return
+ state=data
+ if(!data.done&&data.stage==='Running after'&&!Object.keys(indices).length)phase='after'
+ render()
+ if(!data.done)poller=setTimeout(()=>load(id).catch(problem),1100)
+ else {
+  await menu()
+  if(catalog.active)poller=setTimeout(()=>load(id).catch(problem),1900)
+ }
+}
+async function menu(){
+ catalog=await api('/api')
+ el('archive').innerHTML=catalog.runs.map(r=>'<option value="'+r.id+'">'+esc(new Date(r.started*1000).toLocaleTimeString('en-GB'))+' · '+labels[r.scene]+' · '+r.runtime+'</option>').join('')
+ el('archive').value=selected
+ el('archive').hidden=!catalog.runs.length
+ el('provider').options[1].disabled=!catalog.qwen
+ el('provider').options[0].disabled=!catalog.nosana
+ if(!catalog.nosana&&catalog.qwen)el('provider').selectedIndex=1
+ el('runtime').options[1].disabled=!catalog.daytona
+ el('launch').disabled=!!catalog.active||(!catalog.nosana&&!catalog.qwen)
+ if(!catalog.nosana&&!catalog.qwen)problem(Error('Set a model and key in the private .env file. Recorded runs are still available.'))
+}
+function viewRecord(i){
+ pause();indices={};phase='before';state=record[i];render()
+}
+el('archive').onchange=e=>record?viewRecord(e.target.value):load(e.target.value,true).catch(problem)
+el('launch').onclick=async()=>{
+ el('launch').disabled=true
+ try{
+  const body=Object.fromEntries(['scene','runtime','provider','shopper'].map(k=>[k,el(k).value]))
+  const data=await api('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  await menu();el('archive').value=data.id;await load(data.id,true)
+ }catch(e){problem(e);el('launch').disabled=false}
+}
+async function init(){
+ if(record){
+  if(!Array.isArray(record))return
+  ['options','note'].forEach(k=>el(k).hidden=true)
+  el('archive').innerHTML=record.map((s,i)=>'<option value="'+i+'">'+labels[s.scene]+' · '+esc(s.runtime)+'</option>').join('')
+  el('archive').hidden=record.length<2;viewRecord(0);pitch();return
+ }
+ await menu()
+ if(catalog.daytona)el('runtime').value='Daytona'
+ const preferred=new URLSearchParams(location.search).get('run')
+ const first=catalog.active||catalog.runs.find(r=>r.id===preferred)?.id||catalog.runs.find(r=>r.stage==='Complete'&&r.scene==='silent'&&r.runtime==='Daytona')?.id||catalog.runs.find(r=>r.stage==='Complete')?.id||catalog.runs[0]?.id
+ if(first){el('archive').value=first;await load(first,true);if(location.hash==='#challenge')pitch()}
+ else{el('status').textContent='Ready';el('content').innerHTML='<div class="sheet"><h2>Run your first checkout comparison</h2><p>Alex has five actions. Sarah can spend S$50. James refuses registration. Watch each choice, then compare receipts against stored accounts.</p></div>'}
+}
+init().catch(problem)
+</script></body></html>

@@ -1,5 +1,9 @@
 @echo off
 cd /d "%~dp0"
 start "" "http://127.0.0.1:8765/?mode=guest"
-python shop.py
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" shop.py
+) else (
+    python shop.py
+)
 pause

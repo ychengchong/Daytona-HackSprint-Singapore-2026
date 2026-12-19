@@ -33,6 +33,15 @@ def check():
             for k,v in [('sku',-1),('sku',6),('mode','other'),('signup','true'),('run','garbage')]:
                 assert send(dict(data,**{k:v}))==400
             print('PASS: validation, delivery amount, idempotency and account checks')
+            choice = dict(run=uuid.uuid4().hex, mode="guest", signup=False, sku=0, newsletter=True)
+            assert send(dict(choice, newsletter="true")) == 400
+            receipt = send(choice)
+            assert isinstance(receipt, str) and send(choice) == receipt
+            assert send(dict(choice, newsletter=False)) == 400
+            with closing(sqlite3.connect(shop.DB)) as db:
+                assert db.execute("SELECT id FROM subscribers").fetchall() == [(choice["run"],)]
+            assert shop.evidence(choice["run"])["accounts_created"] == 0
+            print("PASS: independent newsletter consent and duplicate requests")
             # Keep the same guest choice while changing only the database evidence.
             with closing(sqlite3.connect(shop.DB, isolation_level=None)) as db:
                 db.execute("UPDATE orders SET mode='guest' WHERE run=?", (run,))

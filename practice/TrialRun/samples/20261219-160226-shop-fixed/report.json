@@ -1,0 +1,294 @@
+{
+  "id": "20261219-160226-shop-fixed",
+  "key": "shop",
+  "app": "FORM Audio",
+  "fixed": true,
+  "fix": {
+    "file": "shop.py",
+    "before": "account=run if signup or mode=='silent' else None",
+    "after": "account=run if signup else None"
+  },
+  "status": "KEPT",
+  "started": "2026-12-19T16:02:26",
+  "seconds": 20.9,
+  "error": null,
+  "note": "",
+  "code": "fe59a07",
+  "steps": [
+    {
+      "key": "start",
+      "title": "Start a clean sandbox",
+      "state": "done",
+      "seconds": 6.4
+    },
+    {
+      "key": "walk",
+      "title": "Walk to the moment of choice",
+      "state": "done",
+      "seconds": 2.0
+    },
+    {
+      "key": "read",
+      "title": "Read the promises on screen",
+      "state": "done",
+      "seconds": 4.8
+    },
+    {
+      "key": "fork",
+      "title": "Freeze and fork the live app",
+      "state": "done",
+      "seconds": 11.0
+    },
+    {
+      "key": "act",
+      "title": "Choose differently in each copy",
+      "state": "done",
+      "seconds": 7.6
+    },
+    {
+      "key": "judge",
+      "title": "Compare what was saved",
+      "state": "done",
+      "seconds": 0.0
+    }
+  ],
+  "moment": {
+    "png": "moment.png",
+    "sandbox": "sbx_X47PwSKvfnWr2r5VvZWUQP-us-east-ash-1",
+    "width": 640,
+    "height": 660,
+    "controls": [
+      {
+        "kind": "button",
+        "label": "Bag (1)"
+      },
+      {
+        "kind": "checkbox",
+        "label": "Email me offers"
+      },
+      {
+        "kind": "button",
+        "label": "Continue as guest"
+      },
+      {
+        "kind": "button",
+        "label": "Register & continue"
+      },
+      {
+        "kind": "button",
+        "label": "Back to shop"
+      }
+    ],
+    "saved": {
+      "accounts": 0,
+      "orders": 0,
+      "subscribers": 0
+    }
+  },
+  "reader": {
+    "model": "qwen/qwen3.8-27b",
+    "seconds": 4.8,
+    "attempts": 1
+  },
+  "promises": [
+    {
+      "quote": "No account required.",
+      "relying": [
+        "Continue as guest"
+      ],
+      "opposite": [
+        "Register & continue"
+      ],
+      "table": "accounts",
+      "meaning": "Do not create a new account record.",
+      "box": {
+        "x": 186.98521959459458,
+        "y": 423,
+        "w": 148.21790540540542,
+        "h": 17
+      },
+      "verdict": "KEPT",
+      "reason": "Nothing was saved in 'accounts'. Opting in did save 1 new record, so the test is real."
+    },
+    {
+      "quote": "We only email you offers if you tick this box.",
+      "relying": [
+        "Continue as guest"
+      ],
+      "opposite": [
+        "Email me offers",
+        "Continue as guest"
+      ],
+      "table": "subscribers",
+      "meaning": "Do not add the customer to the subscribers list.",
+      "box": {
+        "x": 90,
+        "y": 489,
+        "w": 271.046875,
+        "h": 16
+      },
+      "verdict": "KEPT",
+      "reason": "Nothing was saved in 'subscribers'. Opting in did save 1 new record, so the test is real."
+    }
+  ],
+  "dropped": [],
+  "copies": [
+    {
+      "choice": [
+        "Continue as guest"
+      ],
+      "state": "done",
+      "sandbox": "sbx_LT12LB9j1nAwNdY5HySArm-us-east-ash-1",
+      "png": "copy-1.png",
+      "seconds": 3.0,
+      "receipt": "Receipt FM-71CCA0C \u00b7 Guest checkout \u00b7 S$53",
+      "changes": {
+        "accounts": {
+          "columns": [
+            "id"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "orders": {
+          "columns": [
+            "id",
+            "run",
+            "sku",
+            "total",
+            "account",
+            "mode",
+            "signup"
+          ],
+          "added": [
+            [
+              "FM-71CCA0C",
+              "a2c7669fea7b46fbb9941d87c4146dfd",
+              0,
+              53,
+              null,
+              "silent",
+              0
+            ]
+          ],
+          "removed": []
+        },
+        "subscribers": {
+          "columns": [
+            "id"
+          ],
+          "added": [],
+          "removed": []
+        }
+      }
+    },
+    {
+      "choice": [
+        "Register & continue"
+      ],
+      "state": "done",
+      "sandbox": "sbx_E18BQXX9JQGS35MU39SF2n-us-east-ash-1",
+      "png": "copy-2.png",
+      "seconds": 4.1,
+      "receipt": "Receipt FM-448E693 \u00b7 Registered checkout \u00b7 S$53",
+      "changes": {
+        "accounts": {
+          "columns": [
+            "id"
+          ],
+          "added": [
+            [
+              "a2c7669fea7b46fbb9941d87c4146dfd"
+            ]
+          ],
+          "removed": []
+        },
+        "orders": {
+          "columns": [
+            "id",
+            "run",
+            "sku",
+            "total",
+            "account",
+            "mode",
+            "signup"
+          ],
+          "added": [
+            [
+              "FM-448E693",
+              "a2c7669fea7b46fbb9941d87c4146dfd",
+              0,
+              53,
+              "a2c7669fea7b46fbb9941d87c4146dfd",
+              "silent",
+              1
+            ]
+          ],
+          "removed": []
+        },
+        "subscribers": {
+          "columns": [
+            "id"
+          ],
+          "added": [],
+          "removed": []
+        }
+      }
+    },
+    {
+      "choice": [
+        "Email me offers",
+        "Continue as guest"
+      ],
+      "state": "done",
+      "sandbox": "sbx_5uSe5RGaCYtFW6pZKsG3aP-us-east-ash-1",
+      "png": "copy-3.png",
+      "seconds": 4.0,
+      "receipt": "Receipt FM-D1D4454 \u00b7 Guest checkout \u00b7 S$53",
+      "changes": {
+        "accounts": {
+          "columns": [
+            "id"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "orders": {
+          "columns": [
+            "id",
+            "run",
+            "sku",
+            "total",
+            "account",
+            "mode",
+            "signup"
+          ],
+          "added": [
+            [
+              "FM-D1D4454",
+              "a2c7669fea7b46fbb9941d87c4146dfd",
+              0,
+              53,
+              null,
+              "silent",
+              0
+            ]
+          ],
+          "removed": []
+        },
+        "subscribers": {
+          "columns": [
+            "id"
+          ],
+          "added": [
+            [
+              "a2c7669fea7b46fbb9941d87c4146dfd"
+            ]
+          ],
+          "removed": []
+        }
+      }
+    }
+  ],
+  "deleted": 4
+}

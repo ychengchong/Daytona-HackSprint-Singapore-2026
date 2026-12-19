@@ -1,0 +1,15 @@
+{
+  "app": "FORM Audio",
+  "files": ["shop.py", "index.html", "products.json"],
+  "serve": "shop.py",
+  "url": "http://127.0.0.1:8765",
+  "start": "/?mode=silent&newsletter=1",
+  "to_choice": ["Add Arc 01 to bag", "Checkout"],
+  "to_finish": ["Pay"],
+  "finished": "Order confirmed",
+  "fix": {
+    "file": "shop.py",
+    "before": "account=run if signup or mode=='silent' else None",
+    "after": "account=run if signup else None"
+  }
+}

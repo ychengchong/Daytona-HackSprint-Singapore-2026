@@ -11,6 +11,7 @@ def init():
     with closing(sqlite3.connect(DB)) as db:
         db.executescript("""
         CREATE TABLE IF NOT EXISTS accounts(id TEXT PRIMARY KEY);
+        CREATE TABLE IF NOT EXISTS subscribers(id TEXT PRIMARY KEY);
         CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,run TEXT UNIQUE,sku INTEGER,total INTEGER,account TEXT,mode TEXT);
         """)
         if 'signup' not in {row[1] for row in db.execute("PRAGMA table_info(orders)")}:
@@ -26,7 +27,8 @@ def order(data):
     sku=data['sku']
     mode=data['mode']
     signup=data['signup']
-    if type(sku)!=int or not 0<=sku<6 or mode not in ['wall','guest','silent'] or type(signup)!=bool:
+    newsletter=data.get('newsletter',False)
+    if type(sku)!=int or not 0<=sku<6 or mode not in ['wall','guest','silent'] or type(signup)!=bool or type(newsletter)!=bool:
         raise ValueError()
     if mode=='wall' and not signup: raise ValueError()
     account=run if signup or mode=='silent' else None
@@ -35,9 +37,11 @@ def order(data):
         db.execute("BEGIN IMMEDIATE")
         old=db.execute('SELECT id,sku,total,account,mode,signup FROM orders WHERE run=?',(run,)).fetchone()
         if old:
-            if old[1:]!=(sku,total,account,mode,signup): raise ValueError()
+            subscribed=db.execute('SELECT count(*) FROM subscribers WHERE id=?',(run,)).fetchone()[0]
+            if old[1:]!=(sku,total,account,mode,signup) or subscribed!=newsletter: raise ValueError()
             return old[0]
         if account: db.execute('INSERT INTO accounts VALUES(?)',(run,))
+        if newsletter: db.execute('INSERT INTO subscribers VALUES(?)',(run,))
         oid='FM-'+uuid.uuid4().hex[:7].upper()
         db.execute('INSERT INTO orders VALUES(?,?,?,?,?,?,?)',(oid,run,sku,total,account,mode,signup))
         return oid

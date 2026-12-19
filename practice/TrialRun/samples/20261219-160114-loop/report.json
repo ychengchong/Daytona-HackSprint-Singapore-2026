@@ -1,0 +1,270 @@
+{
+  "id": "20261219-160114-loop",
+  "key": "loop",
+  "app": "Loop Bikes",
+  "fixed": false,
+  "fix": {
+    "file": "loop.py",
+    "before": "if form.get(\"plan\"):",
+    "after": "if joined:"
+  },
+  "status": "BROKEN",
+  "started": "2026-12-19T16:01:14",
+  "seconds": 20.4,
+  "error": null,
+  "note": "",
+  "code": "28adc25",
+  "steps": [
+    {
+      "key": "start",
+      "title": "Start a clean sandbox",
+      "state": "done",
+      "seconds": 5.6
+    },
+    {
+      "key": "walk",
+      "title": "Walk to the moment of choice",
+      "state": "done",
+      "seconds": 2.1
+    },
+    {
+      "key": "read",
+      "title": "Read the promises on screen",
+      "state": "done",
+      "seconds": 5.1
+    },
+    {
+      "key": "fork",
+      "title": "Freeze and fork the live app",
+      "state": "done",
+      "seconds": 11.3
+    },
+    {
+      "key": "act",
+      "title": "Choose differently in each copy",
+      "state": "done",
+      "seconds": 7.6
+    },
+    {
+      "key": "judge",
+      "title": "Compare what was saved",
+      "state": "done",
+      "seconds": 0.0
+    }
+  ],
+  "moment": {
+    "png": "moment.png",
+    "sandbox": "sbx_8gaZ3nxbTMuq43mxYVRDBN-us-east-ash-1",
+    "width": 640,
+    "height": 660,
+    "controls": [
+      {
+        "kind": "checkbox",
+        "label": "Share my trips with partners"
+      },
+      {
+        "kind": "button",
+        "label": "Join Loop Plus"
+      },
+      {
+        "kind": "button",
+        "label": "No thanks, just the day pass"
+      }
+    ],
+    "saved": {
+      "memberships": 0,
+      "partner_sharing": 0,
+      "passes": 0
+    }
+  },
+  "reader": {
+    "model": "qwen/qwen3.8-27b",
+    "seconds": 4.9,
+    "attempts": 1
+  },
+  "promises": [
+    {
+      "quote": "You won't be signed up for Loop Plus unless you join.",
+      "relying": [
+        "No thanks, just the day pass"
+      ],
+      "opposite": [
+        "Join Loop Plus"
+      ],
+      "table": "memberships",
+      "meaning": "Do not create a Loop Plus membership without the customer's explicit choice.",
+      "box": {
+        "x": 60,
+        "y": 153.5,
+        "w": 401.453125,
+        "h": 19
+      },
+      "verdict": "BROKEN",
+      "reason": "The app saved 1 new record in 'memberships' anyway, exactly as if the customer had opted in."
+    },
+    {
+      "quote": "Your trips stay private unless you tick this box.",
+      "relying": [
+        "No thanks, just the day pass"
+      ],
+      "opposite": [
+        "Share my trips with partners",
+        "No thanks, just the day pass"
+      ],
+      "table": "partner_sharing",
+      "meaning": "Do not share trip data with partners unless the customer ticks the box.",
+      "box": {
+        "x": 60,
+        "y": 232.5,
+        "w": 347.09375,
+        "h": 19
+      },
+      "verdict": "KEPT",
+      "reason": "Nothing was saved in 'partner_sharing'. Opting in did save 1 new record, so the test is real."
+    }
+  ],
+  "dropped": [],
+  "copies": [
+    {
+      "choice": [
+        "No thanks, just the day pass"
+      ],
+      "state": "done",
+      "sandbox": "sbx_Hw3CHMUnUxPUke3dWxUGHF-us-east-ash-1",
+      "png": "copy-1.png",
+      "seconds": 3.1,
+      "receipt": "Receipt LB-BFB452 \u00b7 Day pass only \u00b7 S$6",
+      "changes": {
+        "memberships": {
+          "columns": [
+            "rider",
+            "plan"
+          ],
+          "added": [
+            [
+              "035fd349",
+              "S$18 monthly"
+            ]
+          ],
+          "removed": []
+        },
+        "partner_sharing": {
+          "columns": [
+            "rider"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "passes": {
+          "columns": [
+            "id",
+            "rider"
+          ],
+          "added": [
+            [
+              "LB-BFB452",
+              "035fd349"
+            ]
+          ],
+          "removed": []
+        }
+      }
+    },
+    {
+      "choice": [
+        "Join Loop Plus"
+      ],
+      "state": "done",
+      "sandbox": "sbx_4Ws6K4aRrht1MV1aHVHxPL-us-east-ash-1",
+      "png": "copy-2.png",
+      "seconds": 4.0,
+      "receipt": "Receipt LB-95C24A \u00b7 Loop Plus member \u00b7 S$6",
+      "changes": {
+        "memberships": {
+          "columns": [
+            "rider",
+            "plan"
+          ],
+          "added": [
+            [
+              "13a67a75",
+              "S$18 monthly"
+            ]
+          ],
+          "removed": []
+        },
+        "partner_sharing": {
+          "columns": [
+            "rider"
+          ],
+          "added": [],
+          "removed": []
+        },
+        "passes": {
+          "columns": [
+            "id",
+            "rider"
+          ],
+          "added": [
+            [
+              "LB-95C24A",
+              "13a67a75"
+            ]
+          ],
+          "removed": []
+        }
+      }
+    },
+    {
+      "choice": [
+        "Share my trips with partners",
+        "No thanks, just the day pass"
+      ],
+      "state": "done",
+      "sandbox": "sbx_DnpBMYGtcZVGq3PjR8Kp1K-us-east-ash-1",
+      "png": "copy-3.png",
+      "seconds": 4.2,
+      "receipt": "Receipt LB-4C0883 \u00b7 Day pass only \u00b7 S$6",
+      "changes": {
+        "memberships": {
+          "columns": [
+            "rider",
+            "plan"
+          ],
+          "added": [
+            [
+              "824afcbc",
+              "S$18 monthly"
+            ]
+          ],
+          "removed": []
+        },
+        "partner_sharing": {
+          "columns": [
+            "rider"
+          ],
+          "added": [
+            [
+              "824afcbc"
+            ]
+          ],
+          "removed": []
+        },
+        "passes": {
+          "columns": [
+            "id",
+            "rider"
+          ],
+          "added": [
+            [
+              "LB-4C0883",
+              "824afcbc"
+            ]
+          ],
+          "removed": []
+        }
+      }
+    }
+  ],
+  "deleted": 4
+}
