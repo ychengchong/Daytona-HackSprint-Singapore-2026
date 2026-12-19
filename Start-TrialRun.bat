@@ -10,5 +10,5 @@ if not errorlevel 1 (
   start "" "http://127.0.0.1:8787/"
   exit /b 0
 )
-".venv\Scripts\python.exe" dashboard.py --open
+".venv\Scripts\python.exe" -m trialrun --open
 pause

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrialRun</title>
+<style>
+:root{--bg:#e8edf1;--card:#fff;--ink:#12202d;--soft:#4c5d6b;--line:#cdd7df;--mark:#ffe03d;--bad:#b3201a;--bad-bg:#fde7e4;--good:#0a6a45;--good-bg:#dcf2e7;--unsure:#80540a;--unsure-bg:#fcefcf;--band:#12202d;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+button{font:inherit;font-weight:650;border:0;border-radius:8px;padding:13px 22px;cursor:pointer;background:var(--mark);color:var(--ink)}
+button:hover{filter:brightness(.95)}button:disabled{background:#2c3e4d;color:#c8d3db;cursor:default;filter:none}
+button.quiet{background:none;padding:4px 0;font-weight:500;color:inherit;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #2767d8;outline-offset:2px}
+.band{background:var(--band);color:#fff;transition:background .5s}
+.band[data-status=BROKEN]{background:var(--bad)}.band[data-status=KEPT]{background:var(--good)}.band[data-status=UNPROVEN],.band[data-status=ERROR]{background:var(--unsure)}
+.wrap{max-width:1480px;margin:auto;padding:0 32px}
+.top{display:flex;align-items:baseline;gap:18px;padding-top:18px;font-size:15px}
+.top b{font-size:20px;letter-spacing:-.02em}.top span{opacity:.82}select{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:5px 8px}select option{color:var(--ink)}.top i{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums}
+.say{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:14px 0 20px;min-height:124px}
+h1{font-size:clamp(30px,3.3vw,50px);line-height:1.06;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.say p{margin:10px 0 0;font-size:19px;opacity:.93;max-width:78ch}
+.do{flex:none;display:grid;justify-items:center;gap:8px}.do #go{font-size:18px;padding:16px 26px}.do .quiet{font-size:15px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0 18px;padding:0}
+.steps li{border-top:4px solid var(--line);padding-top:8px;font-size:14px;line-height:1.3;color:var(--soft)}
+.steps li[data-state=done]{border-color:var(--ink);color:var(--ink)}
+.steps li[data-state=running]{border-color:#2767d8;color:var(--ink);font-weight:650}
+.steps li[data-state=failed]{border-color:var(--bad);color:var(--bad)}
+.steps small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+main{display:grid;grid-template-columns:minmax(320px,440px) minmax(460px,1.2fr) minmax(310px,.95fr);gap:26px;align-items:start;padding-bottom:20px}
+h2{font-size:17px;letter-spacing:-.01em;margin:0 0 10px}
+.shot{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.shot img{display:block;width:100%}
+.shot mark{position:absolute;background:var(--mark);mix-blend-mode:multiply;border-radius:3px;animation:swipe .6s ease-out both;transform-origin:left}
+.shot mark[data-v=BROKEN]{background:#ff9d92}.shot mark[data-v=KEPT]{background:#93e3bb}
+@keyframes swipe{from{transform:scaleX(0)}}
+.hint{font-size:14px;color:var(--soft);margin:9px 0 0}
+.empty{border:2px dashed #b9c6d0;border-radius:10px;padding:26px 24px;color:var(--soft);min-height:300px;font-size:17px}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:-8px}
+thead th{font-size:14px;font-weight:600;color:var(--soft);text-align:center;padding:4px 6px 0}thead th:first-child{text-align:left}
+tbody th,tbody td{background:var(--card);border:solid var(--line);border-width:1px 0}
+tbody th{text-align:left;font-weight:400;border-left-width:1px;border-radius:10px 0 0 10px;padding:13px 16px}
+tbody td{text-align:center;width:16%;font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;color:#8b99a5}tbody td:last-child{border-right-width:1px;border-radius:0 10px 10px 0}
+tbody td.some{color:var(--ink)}tbody td.bad{background:var(--bad);color:#fff;border-color:var(--bad)}tbody td.good{background:var(--good-bg);color:var(--good)}
+.copy strong{display:block;font-size:18px;line-height:1.25}.copy small{display:block;font-size:14px;color:var(--soft);margin-top:4px}.copy a{color:inherit}
+.pulse{animation:pulse 1.1s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.4}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.card q{display:block;font-size:20px;font-weight:650;line-height:1.25;letter-spacing:-.01em}.card p{margin:8px 0 0;font-size:16px}
+.tag{display:inline-block;font-weight:750;font-size:15px;border-radius:5px;padding:3px 9px;margin-bottom:9px}
+.tag.BROKEN{background:var(--bad);color:#fff}.tag.KEPT{background:var(--good);color:#fff}.tag.UNPROVEN{background:var(--unsure);color:#fff}.tag.wait{background:var(--bg);color:var(--soft)}
+pre{font:13px/1.55 var(--mono);margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+del,ins{display:block;text-decoration:none;padding:2px 8px;border-radius:4px}del{background:var(--bad-bg);color:var(--bad)}ins{background:var(--good-bg);color:var(--good);margin-top:3px}
+footer{border-top:1px solid var(--line);padding:14px 0 26px;font-size:14px;color:var(--soft);display:flex;gap:10px 26px;flex-wrap:wrap}
+.recorded{background:var(--mark);color:var(--ink);border-radius:5px;padding:2px 9px;font-weight:650}
+@media(max-width:1180px){main{grid-template-columns:1fr}.shot{max-width:520px}.steps{grid-template-columns:repeat(3,1fr)}.say{flex-wrap:wrap}}
+@media(max-width:600px){.wrap{padding:0 16px}.top span{display:none}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band" id="band"><div class="wrap">
+  <div class="top"><b>TrialRun</b><span>Tests check that your code works. TrialRun checks that your app is telling the truth.</span><i id="clock"></i><select id="app" aria-label="App to check"></select></div>
+  <div class="say"><div aria-live="polite" id="headline"></div><div class="do"><button id="go">Check the app</button><button id="again" class="quiet" hidden>Check the same release again</button></div></div>
+</div></div>
+<div class="wrap">
+  <ol class="steps" id="steps"></ol>
+  <main>
+    <section><h2>What the screen promises</h2><div id="moment"></div></section>
+    <section><h2>What the app saved for each choice</h2><div id="copies"></div></section>
+    <section><h2>Was it true?</h2><div id="promises"></div></section>
+  </main>
+  <footer><span>Both apps are our own demos, each with one planted bug.</span><span id="facts"></span><span id="replays"></span></footer>
+</div>
+<script>
+const $ = id => document.getElementById(id)
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+const put = (id, html) => { if ($(id).dataset.html !== html) { $(id).dataset.html = html; $(id).innerHTML = html } }
+const path = choice => choice.map((c, i) => i < choice.length - 1 ? '✓ ' + c + ', then ' : c).join('')
+const time = iso => new Date(iso).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})
+const STEPS = [['Start a clean sandbox', 'Daytona'], ['Walk to the moment of choice', 'Daytona'], ['Read the promises on screen', 'Qwen on Nosana'],
+  ['Freeze and fork the live app', 'Daytona'], ['Choose differently in each copy', 'Daytona'], ['Compare what was saved', 'Plain code, no AI']]
+const DOING = {start: 'Starting a clean sandbox', walk: 'Walking to the moment of choice', read: 'Reading the promises on screen',
+  fork: 'Forking the live app', act: 'Making a different choice in each copy', judge: 'Comparing what was saved'}
+const pick = $('app')
+let seen = -1, replay = null, live = {report: null, busy: false}, tick = null
+
+function headline(r, busy) {
+  if (!r || !r.steps) return busy ? ['Starting a check', ''] : ['Does this app do what it tells its customers?', 'TrialRun reads the promises on a screen, forks the live app, and compares what gets saved.']
+  const broken = r.promises.filter(p => p.verdict === 'BROKEN'), n = r.promises.length
+  if (r.status === 'BROKEN') return [broken.length === 1 ? 'This release breaks a promise to customers.' : `This release breaks ${broken.length} promises to customers.`,
+    `The screen said “${broken[0].quote}” ${broken[0].reason.split(', exactly')[0].replace(/\.?$/, '.')}`]
+  if (r.status === 'KEPT') return [n === 1 ? 'The promise was kept.' : n === 2 ? 'Both promises were kept.' : `All ${n} promises were kept.`, 'What the screen says now matches what the app saves.']
+  if (r.status === 'UNPROVEN') return ['No broken promise found, but not everything could be proven.', '']
+  if (r.status === 'ERROR') return ['This check could not finish.', r.error]
+  const now = r.steps.find(s => s.state === 'running')
+  return [now ? DOING[now.key] : 'Checking', r.note || '']
+}
+
+function render() {
+  const r = replay || live.report, busy = !replay && live.busy
+  $('band').dataset.status = r?.status || 'idle'
+  const [big, small] = headline(r, busy)
+  put('headline', `<h1>${esc(big)}</h1>${small ? `<p>${esc(small)}</p>` : ''}`)
+  put('steps', STEPS.map(([title, who], i) => { const s = r?.steps?.[i] || {}
+    return `<li data-state="${s.state || 'waiting'}">${title}<small>${who}${s.seconds != null ? ` · ${s.seconds.toFixed(1)} s` : ''}</small></li>` }).join(''))
+  const finished = r && ['BROKEN', 'KEPT', 'UNPROVEN', 'ERROR'].includes(r.status)
+  const same = !r?.key || r.key === pick.value, canFix = same && r?.status === 'BROKEN' && !r.fixed && r.fix
+  $('go').disabled = pick.disabled = busy; $('again').hidden = busy || !canFix
+  $('go').textContent = busy ? 'Checking' : canFix ? 'Apply the fix and check again' : !same ? 'Check ' + pick.selectedOptions[0].textContent : r?.fixed && finished ? 'Check the original release' : finished ? 'Check the app again' : 'Check the app'
+  $('go').onclick = () => start(!!canFix)
+
+  const m = r?.moment
+  put('moment', m ? `<div class="shot"><img src="/runs/${r.id}/${m.png}" alt="The screen at the moment the customer chooses">${r.promises.filter(p => p.box).map(p =>
+      `<mark data-v="${p.verdict || ''}" style="left:${(p.box.x - 3) / m.width * 100}%;top:${(p.box.y - 2) / m.height * 100}%;width:${(p.box.w + 6) / m.width * 100}%;height:${(p.box.h + 4) / m.height * 100}%"></mark>`).join('')}</div>
+      <p class="hint">${r.reader ? `${r.promises.length} promises found in ${r.reader.seconds} s by ${esc(r.reader.model)}.` : 'The real page, open in a browser inside the sandbox.'}${r.dropped?.length ? ` ${r.dropped.length} ignored because the words were not on screen or could not be tested.` : ''}</p>`
+    : '<div class="empty">The screen where a customer decides appears here, with each promise highlighted.</div>')
+
+  const fix = r?.fix && finished && r.status !== 'ERROR' && (r.status === 'BROKEN' || r.fixed) ? `<div class="card"><strong>${r.fixed ? 'Checked with this one-line fix' : 'The one-line fix'}</strong>
+      <pre><del>- ${esc(r.fix.before)}</del><ins>+ ${esc(r.fix.after)}</ins></pre>${r.fixed ? '' : ''}</div>` : ''
+  if (r?.copies?.length) {
+    const tested = r.promises.map(p => p.table), all = Object.keys(m.saved)
+    const tables = [...all.filter(t => !tested.includes(t)), ...all.filter(t => tested.includes(t))]
+    const doing = {forking: 'Forking', forked: 'Ready', choosing: 'Checking out'}
+    put('copies', `<table><thead><tr><th scope="col">The customer chose</th>${tables.map(t => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead><tbody>${r.copies.map(c =>
+      `<tr><th scope="row"><div class="copy"><strong>${esc(path(c.choice))}</strong><small${c.changes ? '' : ' class="pulse"'}>${
+        c.changes ? `<a href="/runs/${r.id}/${c.png}" target="_blank">Receipt</a> said “${esc(c.receipt.split(' · ')[1] || c.receipt)}”` : doing[c.state]}</small></div></th>${tables.map(t => {
+        if (!c.changes) return '<td class="pulse">·</td>'
+        const n = c.changes[t].added.length, p = r.promises.find(p => p.table === t && p.verdict && JSON.stringify(p.relying) === JSON.stringify(c.choice))
+        return `<td class="${p?.verdict === 'BROKEN' ? 'bad' : p?.verdict === 'KEPT' ? 'good' : n ? 'some' : ''}">${n ? '+' + n : '0'}</td>` }).join('')}</tr>`).join('')}</tbody></table>
+      <p class="hint">New records in each database table since the frozen moment. Every copy started identical.</p>`)
+  } else put('copies', '<div class="empty">One live copy per choice appears here: same cart, same page, same database, different click.</div>')
+
+  put('promises', r?.promises?.length ? r.promises.map(p => `<div class="card"><span class="tag ${p.verdict || 'wait'}">${p.verdict || 'Testing'}</span><q>${esc(p.quote)}</q><p>${esc(p.reason || 'The app must not: ' + p.meaning.replace(/^(do|must) not /i, ''))}</p></div>`).join('') + fix
+    : '<div class="empty">A verdict for each promise appears here, proven by the saved data.</div>')
+
+  put('facts', r?.deleted ? `${r.deleted} sandboxes used and deleted. Code ${esc(r.code)}.` : live.base?.startsWith?.('unavailable') ? 'Daytona is ' + esc(live.base) : '')
+}
+
+function clock() {
+  const r = replay || live.report
+  if (replay) return put('clock', `<span class="recorded">Recorded run from ${esc(time(r.started))}, not live</span>`)
+  $('clock').dataset.html = ''
+  $('clock').textContent = !r?.started ? '' : r.status === 'running' ? ((Date.now() - new Date(r.started)) / 1000).toFixed(0) + ' s' : `Checked in ${Math.round(r.seconds)} s`
+}
+
+async function start(fixed) {
+  replay = null; live.busy = true; live.report = null; render()
+  const res = await fetch('/check/' + pick.value + (fixed ? '/fixed' : ''), {method: 'POST', headers: {'X-TrialRun': '1'}}).catch(() => null)
+  if (!res) { live.busy = false; live.report = {status: 'ERROR', error: 'The TrialRun server is not running. Run python -m trialrun.promises from the project root.', steps: [], promises: [], copies: []}; render() }
+  window.scrollTo({top: 0, behavior: 'smooth'})
+}
+async function play(id) { replay = await (await fetch(`/runs/${id}/report.json`)).json(); if (replay.key) pick.value = replay.key; render(); clock() }
+async function listReplays() {
+  const runs = await (await fetch('/recorded')).json()
+  put('replays', runs.length ? 'Recorded runs: ' + runs.map(r => `<button class="quiet" onclick="play('${esc(r.id)}')">${esc(r.app)} ${r.status === 'BROKEN' ? 'broken' : 'fixed'}, ${esc(time(r.started))}</button>`).join(' &nbsp; ') : '')
+}
+async function poll() {
+  try {
+    const next = await (await fetch('/state')).json()
+    if (next.version !== seen) { seen = next.version; live = next; if (!replay) render(); if (!next.busy) listReplays() }
+  } catch {}
+  clock(); setTimeout(poll, 250)
+}
+$('again').onclick = () => start(false)
+pick.onchange = render
+fetch('/apps').then(r => r.json()).then(apps => { pick.innerHTML = Object.entries(apps).map(([k, name]) => `<option value="${esc(k)}">${esc(name)}</option>`).join(''); render(); listReplays(); poll() })
+</script>
+</body>
+</html>
